@@ -1,34 +1,11 @@
-### Logs ###
+target/
 *.log
-logs/
-
-### Operating System Files ###
-.DS_Store
-Thumbs.db
-
-### Environment Files ###
-.env
-.env.*
-
-### H2 Database Files ###
-*.mv.db
-*.trace.db
-*.h2.db
-
-### Docker ###
-docker-compose.override.yml
-
-### Kubernetes ###
-*.kubeconfig
-
-### Temporary Files ###
-*.tmp
-*.bak
-*.swp
-
-### Node (if frontend is added later) ###
+*.class
+*.jar
+*.war
+*.ear
 node_modules/
-dist/
-
-### Coverage Reports ###
-coverage/
+.env
+.vscode/
+.idea/
+.DS_Store
