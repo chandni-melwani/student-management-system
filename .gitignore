@@ -1,33 +1,34 @@
-HELP.md
-target/
-.mvn/wrapper/maven-wrapper.jar
-!**/src/main/**/target/
-!**/src/test/**/target/
+### Logs ###
+*.log
+logs/
 
-### STS ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
+### Operating System Files ###
+.DS_Store
+Thumbs.db
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
+### Environment Files ###
+.env
+.env.*
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
-build/
-!**/src/main/**/build/
-!**/src/test/**/build/
+### H2 Database Files ###
+*.mv.db
+*.trace.db
+*.h2.db
 
-### VS Code ###
-.vscode/
+### Docker ###
+docker-compose.override.yml
+
+### Kubernetes ###
+*.kubeconfig
+
+### Temporary Files ###
+*.tmp
+*.bak
+*.swp
+
+### Node (if frontend is added later) ###
+node_modules/
+dist/
+
+### Coverage Reports ###
+coverage/

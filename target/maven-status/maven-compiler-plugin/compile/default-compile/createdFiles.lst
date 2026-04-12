@@ -1,0 +1,4 @@
+student_management\controller\StudentController.class
+student_management\model\Student.class
+student_management\repository\StudentRepository.class
+student_management\StudentManagementApplication.class
