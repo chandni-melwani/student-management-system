@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import student_management.model.Student;
 import student_management.repository.StudentRepository;
 
@@ -17,17 +18,17 @@ import student_management.repository.StudentRepository;
 public class StudentController {
 
     @Autowired
-    private StudentRepository repo;
+    private StudentRepository studentRepository;
 
     // Add student
     @PostMapping
-    public Student addStudent(@RequestBody Student student) {
-        return repo.save(student);
-    }
+    public Student addStudent(@Valid @RequestBody Student student) {
+        return studentRepository.save(student);
+}
 
     // View all students
     @GetMapping
     public List<Student> getAllStudents() {
-        return repo.findAll();
+        return studentRepository.findAll();
     }
 }
