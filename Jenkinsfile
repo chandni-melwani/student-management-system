@@ -8,8 +8,11 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = "chandni2308/student-management"
-        DOCKER_TAG = "v2"
-        DOCKER_CREDENTIALS_ID = "docker-hub-credentials"
+        DOCKER_TAG = "v3"
+        DOCKER_CREDENTIALS_ID = "dockerhub-credentials"
+        CONTAINER_NAME = "student-management-v3"
+        HOST_PORT = "8084"
+        CONTAINER_PORT = "8081"
     }
 
     stages {
@@ -23,7 +26,7 @@ pipeline {
 
         stage('Checkout Code') {
             steps {
-                git branch: 'main',
+                git branch: 'v3',
                     url: 'https://github.com/chandni-melwani/student-management-system.git'
             }
         }
@@ -58,18 +61,18 @@ pipeline {
 
         stage('Deploy Container') {
             steps {
-                bat '''
-                docker stop student-management-v2 || exit 0
-                docker rm student-management-v2 || exit 0
-                docker run -d -p 8083:8081 --name student-management-v2 %DOCKER_IMAGE%:%DOCKER_TAG%
-                '''
+                bat """
+                docker stop %CONTAINER_NAME% || exit 0
+                docker rm %CONTAINER_NAME% || exit 0
+                docker run -d -p %HOST_PORT%:%CONTAINER_PORT% --name %CONTAINER_NAME% %DOCKER_IMAGE%:%DOCKER_TAG%
+                """
             }
         }
     }
 
     post {
         success {
-            echo 'Student Management System v2 deployed successfully!'
+            echo 'Pipeline executed successfully! Student Management System v3 deployed.'
         }
         failure {
             echo 'Pipeline failed. Check the console output.'
