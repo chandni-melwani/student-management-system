@@ -23,19 +23,33 @@ public class StudentController {
     @Autowired
     private StudentRepository studentRepository;
 
-    // Add student
+    // ✅ Add Student
     @PostMapping
     public Student addStudent(@Valid @RequestBody Student student) {
         return studentRepository.save(student);
     }
 
-    // View all students
+    // ✅ View All Students
     @GetMapping
     public List<Student> getAllStudents() {
         return studentRepository.findAll();
     }
 
-    // Update student details
+    // ✅ Search Student by ID
+    @GetMapping("/{id}")
+    public Student getStudentById(@PathVariable Long id) {
+        return studentRepository.findById(id)
+                .orElseThrow(() ->
+                        new RuntimeException("Student not found with id: " + id));
+    }
+
+    // ✅ Search Students by Name (Case-Insensitive & Partial Match)
+    @GetMapping("/search/{name}")
+    public List<Student> searchStudentsByName(@PathVariable String name) {
+        return studentRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    // ✅ Update Student Details
     @PutMapping("/{id}")
     public Student updateStudent(@PathVariable Long id,
                                  @RequestBody Student studentDetails) {
@@ -50,7 +64,7 @@ public class StudentController {
         return studentRepository.save(student);
     }
 
-    // Delete student
+    // ✅ Delete Student
     @DeleteMapping("/{id}")
     public String deleteStudent(@PathVariable Long id) {
         Student student = studentRepository.findById(id)
