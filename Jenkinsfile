@@ -60,6 +60,13 @@ pipeline {
         }
     }
 
+    stage('Verify Docker Access') {
+    steps {
+        bat 'docker --version'
+        bat 'docker info'
+    }
+}
+
     post {
         success {
             echo 'Pipeline executed successfully!'
